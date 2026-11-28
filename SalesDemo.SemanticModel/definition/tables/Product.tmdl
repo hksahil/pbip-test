@@ -1,0 +1,37 @@
+table Product
+	lineageTag: 1d5e0c4a-0002-4a00-9000-000000000001
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1d5e0c4a-0002-4a00-9000-000000000201
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column 'Product Name'
+		dataType: string
+		lineageTag: 1d5e0c4a-0002-4a00-9000-000000000202
+		summarizeBy: none
+		sourceColumn: Product Name
+
+	column Category
+		dataType: string
+		lineageTag: 1d5e0c4a-0002-4a00-9000-000000000203
+		summarizeBy: none
+		sourceColumn: Category
+
+	partition Product = m
+		mode: import
+		source =
+				let
+					Source = #table(
+						type table [ProductKey = Int64.Type, #"Product Name" = text, Category = text],
+						{
+							{1, "Trail Bike", "Bikes"},
+							{2, "Helmet", "Accessories"},
+							{3, "Water Bottle", "Accessories"}
+						}
+					)
+				in
+					Source

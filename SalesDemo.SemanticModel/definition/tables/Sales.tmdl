@@ -1,0 +1,79 @@
+table Sales
+	lineageTag: 1d5e0c4a-0001-4a00-9000-000000000001
+
+	/// Sum of the sales amount across all order lines.
+	measure 'Total Sales' = SUM(Sales[Amount])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Sales
+		lineageTag: 1d5e0c4a-0001-4a00-9000-000000000101
+
+	/// Number of distinct orders.
+	measure 'Order Count' = DISTINCTCOUNT(Sales[OrderID])
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 1d5e0c4a-0001-4a00-9000-000000000102
+
+	/// Average sales value per order.
+	measure 'Average Order Value' =
+			DIVIDE(
+				[Total Sales],
+				[Order Count]
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Sales
+		lineageTag: 1d5e0c4a-0001-4a00-9000-000000000103
+
+	/// Total Sales for the same period last year.
+	measure 'Sales LY' = CALCULATE([Total Sales], SAMEPERIODLASTYEAR(Calendar[Date]))
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Time Intelligence
+		lineageTag: 1d5e0c4a-0001-4a00-9000-000000000104
+
+	column OrderID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1d5e0c4a-0001-4a00-9000-000000000201
+		summarizeBy: none
+		sourceColumn: OrderID
+
+	column OrderDate
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 1d5e0c4a-0001-4a00-9000-000000000202
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1d5e0c4a-0001-4a00-9000-000000000203
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column Amount
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00
+		lineageTag: 1d5e0c4a-0001-4a00-9000-000000000204
+		summarizeBy: none
+		sourceColumn: Amount
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+					Source = #table(
+						type table [OrderID = Int64.Type, OrderDate = date, ProductKey = Int64.Type, Amount = Currency.Type],
+						{
+							{1001, #date(2025, 1, 5), 1, 120.00},
+							{1002, #date(2025, 2, 11), 2, 80.50},
+							{1003, #date(2025, 3, 2), 3, 45.25},
+							{1004, #date(2026, 1, 7), 1, 150.00},
+							{1005, #date(2026, 2, 19), 2, 95.75}
+						}
+					)
+				in
+					Source

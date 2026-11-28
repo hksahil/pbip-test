@@ -1,0 +1,26 @@
+name: PBIP / TMDL validation
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependencies
+        run: pip install pytest
+
+      - name: Validate PBIP project and TMDL model
+        run: python tests/validate_pbip.py
+
+      - name: Run validator test suite
+        run: pytest -v tests

@@ -1,0 +1,7 @@
+relationship 6f1c2a10-1b2c-4d3e-9f40-a1b2c3d4e5f6
+	fromColumn: Sales.ProductKey
+	toColumn: Product.ProductKey
+
+relationship 7a2d3b21-2c3d-4e4f-8a51-b2c3d4e5f6a7
+	fromColumn: Sales.OrderDate
+	toColumn: Calendar.Date

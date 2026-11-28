@@ -1,0 +1,35 @@
+table Calendar
+	lineageTag: 1d5e0c4a-0003-4a00-9000-000000000001
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 1d5e0c4a-0003-4a00-9000-000000000201
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d5e0c4a-0003-4a00-9000-000000000202
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Month
+		dataType: string
+		lineageTag: 1d5e0c4a-0003-4a00-9000-000000000203
+		summarizeBy: none
+		sourceColumn: Month
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+					Dates = List.Dates(#date(2025, 1, 1), 730, #duration(1, 0, 0, 0)),
+					AsTable = Table.FromList(Dates, Splitter.SplitByNothing(), type table [Date = date]),
+					AddYear = Table.AddColumn(AsTable, "Year", each Date.Year([Date]), Int64.Type),
+					AddMonth = Table.AddColumn(AddYear, "Month", each Date.MonthName([Date]), type text)
+				in
+					AddMonth
