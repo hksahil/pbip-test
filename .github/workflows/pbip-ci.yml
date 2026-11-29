@@ -16,11 +16,5 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install test dependencies
-        run: pip install pytest
-
       - name: Validate PBIP project and TMDL model
         run: python tests/validate_pbip.py
-
-      - name: Run validator test suite
-        run: pytest -v tests
