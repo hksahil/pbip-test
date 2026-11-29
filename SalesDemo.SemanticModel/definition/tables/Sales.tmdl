@@ -6,6 +6,12 @@ table Sales
 		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		displayFolder: Sales
 		lineageTag: 1d5e0c4a-0001-4a00-9000-000000000101
+	
+	/// Sum of the sales amount across all order lines.
+	measure '_12Total Sales' = SUM(Sales[Amount])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Sales
+		lineageTag: 1d5e0c4a-0001-4a00-9000-000000000101
 
 	/// Sum of the sales amount across all order lines.
 	measure 'S12ales' = SUM(Sales[Amount])
